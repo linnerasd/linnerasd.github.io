@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年轻倒头就是睡</title>
+  <link rel="icon" type="image/png" href="img/frog.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="page">
+    <!-- 顶部身份区 -->
+    <header class="hero">
+      <div class="hero-avatar-wrap">
+        <img
+          src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
+          alt="头像"
+          class="hero-avatar"
+          id="avatar"
+        >
+        <span class="status-dot" title="Available"></span>
+      </div>
+
+      <div class="hero-info">
+        <p class="hero-eyebrow" id="eyebrow">HELLO, I'M</p>
+        <h1 class="hero-name" id="name">你的名字</h1>
+        <p class="hero-handle">
+          <i class="fab fa-github"></i>
+          <span id="username">@yourusername</span>
+        </p>
+        <p class="hero-bio" id="bio">
+          全栈开发者 · 热爱开源 · 持续学习。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary" id="github-link" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+          <a href="#" class="btn" id="email-link">
+            <i class="fas fa-envelope"></i> 联系我
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 数据条 -->
+    <section class="stats" aria-label="概览">
+      <div class="stat">
+        <span class="stat-value" id="stat-repos">0</span>
+        <span class="stat-label">Repositories</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-stars">0</span>
+        <span class="stat-label">Stars</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-skills">0</span>
+        <span class="stat-label">Skills</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-years">0</span>
+        <span class="stat-label">Years Coding</span>
+      </div>
+    </section>
+
+    <!-- 技术栈 -->
+    <section class="block">
+      <div class="block-head">
+        <h2>技术栈</h2>
+        <span class="block-sub">Tools & Technologies</span>
+      </div>
+      <div class="skills" id="skills-list"></div>
+    </section>
+
+    <!-- 精选项目 -->
+    <section class="block">
+      <div class="block-head">
+        <h2>精选项目</h2>
+        <span class="block-sub">Featured Repositories</span>
+      </div>
+      <div class="repos" id="repo-grid"></div>
+    </section>
+
+    <!-- 社交链接 -->
+    <section class="block">
+      <div class="block-head">
+        <h2>找到我</h2>
+        <span class="block-sub">Elsewhere</span>
+      </div>
+      <div class="socials" id="social-list"></div>
+    </section>
+
+    <footer class="footer">
+      <span>© <span id="current-year">2025</span> <span id="footer-name">你的名字</span></span>
+      <span class="footer-meta">Built with <i class="fas fa-heart"></i> on GitHub Pages</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
