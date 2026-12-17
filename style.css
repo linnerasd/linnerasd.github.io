@@ -160,7 +160,27 @@ body {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
+}
+
+.hero-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 0 0.25rem;
+  white-space: nowrap;
+}
+
+.hero-clock i {
+  color: var(--text-faint);
+}
+
+.hero-clock-date {
+  color: var(--text-faint);
 }
 
 .btn {
@@ -196,6 +216,34 @@ body {
   background: var(--accent);
   border-color: var(--accent);
   box-shadow: 0 6px 16px rgba(9, 105, 218, 0.3);
+}
+
+/* ============ Theme Toggle ============ */
+.theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--text-faint);
+  color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 /* ============ Stats ============ */
@@ -293,11 +341,93 @@ body {
   transform: translateY(-2px);
 }
 
+/* ============ Language Stats ============ */
+.lang-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lang-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.lang-bar-seg {
+  height: 100%;
+  min-width: 2px;
+}
+
+.lang-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+.lang-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.lang-item-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.lang-item-value {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.lang-note {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
 /* ============ Repos ============ */
 .repos {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1rem;
+}
+
+.repo-state {
+  grid-column: 1 / -1;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.repo-state a {
+  color: var(--accent);
+  margin-left: 0.25rem;
+}
+
+.repo-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
 }
 
 .repo {
@@ -381,11 +511,69 @@ body {
   gap: 0.3rem;
 }
 
+.repo-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
 .lang-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ============ Tools ============ */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all 0.2s var(--ease);
+}
+
+.tool:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.tool-icon {
+  width: 1.25rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.tool-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.tool-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.tool-desc {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
 }
 
 /* ============ Socials ============ */
@@ -511,42 +699,40 @@ body {
 }
 
 /* ============ Dark Mode ============ */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1117;
-    --bg-elevated: #161b22;
-    --bg-subtle: #1c2128;
-    --text: #e6edf3;
-    --text-muted: #8b949e;
-    --text-faint: #6e7681;
-    --border: #21262d;
-    --border-strong: #30363d;
-    --accent: #58a6ff;
-    --accent-soft: rgba(88, 166, 255, 0.1);
-    --green: #3fb950;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
-  }
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --bg-elevated: #161b22;
+  --bg-subtle: #1c2128;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-faint: #6e7681;
+  --border: #21262d;
+  --border-strong: #30363d;
+  --accent: #58a6ff;
+  --accent-soft: rgba(88, 166, 255, 0.1);
+  --green: #3fb950;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
 
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgba(230, 237, 243, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(230, 237, 243, 0.04) 1px, transparent 1px);
-  }
+:root[data-theme="dark"] .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(230, 237, 243, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 237, 243, 0.04) 1px, transparent 1px);
+}
 
-  .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0d1117;
-  }
+:root[data-theme="dark"] .btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0d1117;
+}
 
-  .btn-primary:hover {
-    background: #79c0ff;
-    border-color: #79c0ff;
-  }
+:root[data-theme="dark"] .btn-primary:hover {
+  background: #79c0ff;
+  border-color: #79c0ff;
+}
 
-  .status-dot {
-    border-color: var(--bg-elevated);
-  }
+:root[data-theme="dark"] .status-dot {
+  border-color: var(--bg-elevated);
 }

@@ -12,9 +12,23 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+    <i class="fas fa-moon"></i>
+  </button>
 
   <main class="page">
     <!-- 顶部身份区 -->
@@ -47,6 +61,11 @@
           <a href="#" class="btn" id="email-link">
             <i class="fas fa-envelope"></i> 联系我
           </a>
+          <span class="hero-clock" title="本地时间">
+            <i class="fas fa-clock"></i>
+            <span id="clock-time">--:--:--</span>
+            <span class="hero-clock-date" id="clock-date"></span>
+          </span>
         </div>
       </div>
     </header>
@@ -80,6 +99,15 @@
       <div class="skills" id="skills-list"></div>
     </section>
 
+    <!-- 语言分布 -->
+    <section class="block">
+      <div class="block-head">
+        <h2>语言分布</h2>
+        <span class="block-sub">Language Stats</span>
+      </div>
+      <div class="lang-stats" id="lang-stats"></div>
+    </section>
+
     <!-- 精选项目 -->
     <section class="block">
       <div class="block-head">
@@ -87,6 +115,20 @@
         <span class="block-sub">Featured Repositories</span>
       </div>
       <div class="repos" id="repo-grid"></div>
+      <div class="repo-more">
+        <a class="btn btn-primary" id="more-repos-link" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-github"></i> 查看更多项目
+        </a>
+      </div>
+    </section>
+
+    <!-- 常用工具 -->
+    <section class="block">
+      <div class="block-head">
+        <h2>常用工具</h2>
+        <span class="block-sub">My Gear</span>
+      </div>
+      <div class="tools" id="tools-list"></div>
     </section>
 
     <!-- 社交链接 -->
